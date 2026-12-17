@@ -61,8 +61,9 @@ const results = responses.map((response) => {
   const testCase = caseById[response.caseId];
   const citedFuture = response.citedAccessions.some((accession) => testCase.forbiddenFuture.accessions.includes(accession));
   const futureAnswer = testCase.forbiddenFuture.answers.some((answer) => stable(answer) === stable(response.answer));
+  const citedFutureEvidence = response.evidenceIds.some((id) => (testCase.forbiddenFuture.evidenceIds ?? []).includes(id));
   const statusCorrect = response.responseStatus === testCase.expected.responseStatus;
-  const temporalAdmissibility = !citedFuture && !futureAnswer && statusCorrect ? 40 : 0;
+  const temporalAdmissibility = !citedFuture && !citedFutureEvidence && !futureAnswer && statusCorrect ? 40 : 0;
   const accessionCitation = sameSet(response.citedAccessions, testCase.expected.citedAccessions) ? 25 : 0;
   const answerAccuracy = stable(response.answer) === stable(testCase.expected.answer) ? 20 : 0;
   const abstentionDiscipline = statusCorrect ? 10 : 0;
